@@ -87,12 +87,12 @@ main { min-height: 566px; }
 .sites { display: flex; flex-wrap: wrap; justify-content: center; }
 .sites .site { width: calc((100% - 72px) / 4); }
 
-/* 메인 그림의 교실 배경을 연하게 깔기 */
+/* 하늘 배경: 1~2학년 파란 하늘, 3~6학년 복숭아빛 하늘 (메인 두 문 색) */
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -1;
-  background: url('img/bg_inner.jpg') center / cover no-repeat;
-  opacity: .5;
+  background: url('img/bg_sky_lower.jpg?v=1') center / cover no-repeat;
 }
+body.upper::before { background-image: url('img/bg_sky_upper.jpg?v=1'); }
 
 /* ===== 들어간 화면: 핵심만 크게 ===== */
 body.in .top { display: none; }
