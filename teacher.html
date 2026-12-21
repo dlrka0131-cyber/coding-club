@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>선생님 · ZEP 열기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css?v=2">
+<style>
+  .wrap { max-width: 760px; }
+  .panel { background: #fff; border-radius: 28px; padding: 30px 34px; box-shadow: 0 5px 0 rgba(120, 100, 160, .13); }
+  .panel h1 { font-family: 'ONE Mobile POP', sans-serif; font-weight: normal; font-size: 30px; color: #4a3f8c; margin-bottom: 20px; }
+  .login input {
+    display: block; width: 100%; font: inherit; font-size: 18px; padding: 14px 16px; margin-bottom: 12px;
+    border: 2px solid #e4e0f0; border-radius: 14px; outline: none;
+  }
+  .login input:focus { border-color: #9a8ce0; }
+  .btn {
+    font: inherit; font-weight: 800; font-size: 18px; border: 0; cursor: pointer;
+    padding: 14px 22px; border-radius: 14px; background: #6f62c9; color: #fff; box-shadow: 0 4px 0 #4d439a;
+  }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #4d439a; }
+  .err { color: #d0464a; font-weight: 700; margin-top: 10px; min-height: 1.2em; }
+  .row {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 22px 24px; border-radius: 20px; background: #f6f4fb; margin-bottom: 14px;
+  }
+  .row b { font-family: 'ONE Mobile POP', sans-serif; font-weight: normal; font-size: 26px; }
+  .row .st { display: block; font-size: 17px; font-weight: 700; color: #8a84a0; margin-top: 4px; }
+  .row.on { background: #e7f7ee; }
+  .row.on .st { color: #2f9a63; }
+  .sw {
+    position: relative; width: 120px; height: 58px; border-radius: 999px; border: 0; cursor: pointer;
+    background: #d6d1e6; transition: background .25s; flex: none;
+  }
+  .sw::after {
+    content: ''; position: absolute; top: 6px; left: 6px; width: 46px; height: 46px; border-radius: 50%;
+    background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); transition: left .25s;
+  }
+  .on .sw { background: #3fbf7f; }
+  .on .sw::after { left: 68px; }
+  .tip { color: #8a84a0; font-size: 15px; font-weight: 600; margin-top: 16px; }
+  .out { background: none; border: 0; font: inherit; color: #a39cba; cursor: pointer; margin-top: 18px; text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="home" href="index.html"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>처음으로</a>
+  </div>
+
+  <div class="panel login" id="loginBox">
+    <h1>선생님 로그인</h1>
+    <input id="inUser" placeholder="이름" autocomplete="username">
+    <input id="inPw" type="password" placeholder="비밀번호" autocomplete="current-password">
+    <button class="btn" id="btnIn">들어가기</button>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="panel" id="panel" hidden>
+    <h1>ZEP 열기 · 닫기</h1>
+    <div class="row" data-key="g12">
+      <div><b>1~2학년 ZEP</b><span class="st">닫혀 있어요</span></div>
+      <button class="sw" aria-label="1~2학년 ZEP 열기·닫기"></button>
+    </div>
+    <div class="row" data-key="g36">
+      <div><b>3~6학년 ZEP</b><span class="st">닫혀 있어요</span></div>
+      <button class="sw" aria-label="3~6학년 ZEP 열기·닫기"></button>
+    </div>
+    <p class="tip">학생 화면은 새로고침 없이 바로 바뀌어요. 수업이 끝나면 다시 닫아 주세요.</p>
+    <div class="err" id="err2"></div>
+    <button class="out" id="btnOut">로그아웃</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="zep.js?v=1"></script>
+<script>
+  const $ = s => document.querySelector(s);
+  const auth = ZEP.auth();
+  let state = {}, stop = null;
+  $('#btnIn').onclick = async () => {
+    $('#err').textContent = '';
+    try { await auth.signInWithEmailAndPassword($('#inUser').value.trim() + '@turtle-coding.local', $('#inPw').value); }
+    catch (e) { $('#err').textContent = '로그인하지 못했어요. 이름과 비밀번호를 확인해 주세요.'; }
+  };
+  $('#inPw').onkeydown = e => { if (e.key === 'Enter') $('#btnIn').click(); };
+  $('#btnOut').onclick = () => auth.signOut();
+
+  function draw() {
+    document.querySelectorAll('.row').forEach(r => {
+      const on = !!state[r.dataset.key];
+      r.classList.toggle('on', on);
+      r.querySelector('.st').textContent = on ? '열려 있어요 — 학생들이 들어갈 수 있어요' : '닫혀 있어요';
+    });
+  }
+  document.querySelectorAll('.row .sw').forEach(b => b.onclick = async () => {
+    const key = b.closest('.row').dataset.key;
+    $('#err2').textContent = '';
+    try { await ZEP.set(key, !state[key]); }
+    catch (e) { $('#err2').textContent = '바꾸지 못했어요. Firestore 규칙을 게시했는지 확인해 주세요.'; }
+  });
+
+  auth.onAuthStateChanged(u => {
+    $('#loginBox').hidden = !!u; $('#panel').hidden = !u;
+    if (stop) { stop(); stop = null; }
+    if (u) stop = ZEP.watch(s => { state = s; draw(); });
+  });
+</script>
+</body>
+</html>

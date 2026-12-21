@@ -1,0 +1,61 @@
+// 1~2학년·3~6학년 페이지 공통: 칸 카드 그리기, 들어가기, ZEP 잠금
+// ★ 확인용: true면 ZEP이 항상 열림. 확인이 끝나면 false로 → 선생님 페이지 스위치로만 열림
+const ZEP_PREVIEW_OPEN = false;
+const CATS = window.CLUB.cats;
+const IC = {
+  key:   '<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8"/>',
+  pc:    '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  block: '<rect x="3.5" y="13" width="7" height="7" rx="1.5"/><rect x="13.5" y="13" width="7" height="7" rx="1.5"/><rect x="8.5" y="4" width="7" height="7" rx="1.5"/>',
+  up:    '<path d="M4 20h5v-5h5v-5h6"/><path d="M16 4h4v4"/><path d="M20 4l-6 6"/>',
+  gift:  '<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z"/>',
+  zep:   '<path d="M7 7h10L7 17h10"/>',
+  turtle: '<ellipse cx="12" cy="13" rx="6" ry="4.5"/><circle cx="19.5" cy="12" r="1.8"/><path d="M8 17l-1 2M16 17l1 2M8 9l-1-2M16 9l1-2M6 13H4"/>',
+  cube:  '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  pen:   '<path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14 7l3 3"/>',
+  lock:  '<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+};
+const svg = k => `<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
+let zepOpen = false;
+
+// 첫 화면: 칸 카드
+function drawHome() {
+  document.getElementById('home').innerHTML = CATS.map(([id, name, ic, c, t, sites]) => `
+    <a class="cat${id === 'zep' && !zepOpen ? ' locked' : ''}" href="#${id}" style="--c:${c};--t:${t}">
+      <span class="ico">${svg(ic)}</span>
+      <span class="name pop">${name}</span>
+      <span class="list">${sites.map(s => s[0]).join(' · ')}</span>
+      <span class="peek">${sites.slice(0, 3).map(s => `<img src="img/sites/${s[1]}.jpg" alt="">`).join('')}</span>
+      ${id === 'zep' ? `<span class="lk">${svg('lock')}잠겨 있어요</span>` : ''}
+    </a>`).join('');
+}
+
+// 들어간 화면: 사이트 카드
+const win = (img, extra = '') => `<span class="win"><span class="bar"><i></i><i></i><i></i></span><img src="img/sites/${img}.jpg" alt="">${extra}</span>`;
+function drawInside(id) {
+  const cat = CATS.find(c => c[0] === id);
+  const home = document.getElementById('home'), inside = document.getElementById('inside');
+  document.body.classList.toggle('in', !!cat);   // 들어간 화면에서는 위쪽 제목·띠를 숨김
+  if (!cat) { home.hidden = false; inside.hidden = true; return; }
+  const [, name, ic, c, t, sites] = cat;
+  inside.style.cssText = `--c:${c};--t:${t}`;
+  document.getElementById('iname').innerHTML = `<span class="ico">${svg(ic)}</span>${name}`;
+  let html;
+  if (id === 'zep' && !zepOpen) {
+    html = `<div class="shut">${svg('lock')}<div><b class="pop">지금은 잠겨 있어요</b><span>선생님이 열어 주면 들어갈 수 있어요</span></div></div>`;
+  } else if (id === 'zep') {
+    html = sites.map(([n, img, codes]) => `<div class="site">${win(img, `<span class="rooms">${codes.map((k, i) =>
+      `<a href="https://zep.us/play/${k}" target="_blank">${i + 1}번 방</a>`).join('')}</span>`)}<b>${n}</b></div>`).join('');
+  } else {
+    html = sites.map(([n, img, url]) => `<a class="site" href="${url}" target="_blank">${win(img)}<b>${n}</b></a>`).join('');
+  }
+  const box = document.getElementById('sites');
+  box.innerHTML = html;
+  box.dataset.n = (id === 'zep' && !zepOpen) ? 0 : sites.length;   // 사이트 수에 따라 카드 크기
+  home.hidden = true; inside.hidden = false; window.scrollTo(0, 0);
+}
+function route() { drawInside(location.hash.slice(1)); }
+addEventListener('hashchange', route);
+
+function setOpen(open) { zepOpen = open; drawHome(); route(); }
+if (ZEP_PREVIEW_OPEN) setOpen(true);
+else { setOpen(false); try { ZEP.watch(s => setOpen(!!s[window.CLUB.zepKey])); } catch (e) {} }

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3~6학년 코딩교실 · 김정이 선생님</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="club.css?v=2">
+</head>
+<body>
+
+<header class="top">
+  <a class="crumb" href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>처음으로</a>
+  <div class="me">
+    <span class="face"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></span>
+    <div>
+      <p class="who">김정이 선생님의</p>
+      <h1 class="pop">코딩교실 <span class="grade">3~6학년</span></h1>
+    </div>
+  </div>
+  <div class="notice">
+    <svg class="kb" viewBox="0 0 64 40"><rect x="2" y="4" width="60" height="32" rx="6" fill="#fff" stroke="currentColor" stroke-width="2.4"/><g fill="currentColor" opacity=".35"><rect x="8" y="10" width="7" height="6" rx="1.5"/><rect x="17" y="10" width="7" height="6" rx="1.5"/><rect x="26" y="10" width="7" height="6" rx="1.5"/><rect x="35" y="10" width="7" height="6" rx="1.5"/><rect x="44" y="10" width="7" height="6" rx="1.5"/><rect x="53" y="10" width="4" height="6" rx="1.5"/><rect x="10" y="18" width="7" height="6" rx="1.5"/><rect x="19" y="18" width="7" height="6" rx="1.5"/><rect x="28" y="18" width="7" height="6" rx="1.5"/><rect x="37" y="18" width="7" height="6" rx="1.5"/><rect x="46" y="18" width="9" height="6" rx="1.5"/><rect x="16" y="26" width="32" height="6" rx="1.5"/></g></svg>
+    <span class="pop">수업 시작 전 <em>타자연습</em>은 매우 중요해요!!</span>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="cats"></section>
+  <section id="inside" hidden>
+    <div class="ihead">
+      <a class="back" href="#"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>목록으로</a>
+      <h2 class="pop" id="iname"></h2>
+    </div>
+    <div class="sites" id="sites"></div>
+  </section>
+</main>
+
+<footer>제작 : 김정이 선생님 · © 2026 lalaclass</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="zep.js?v=1"></script>
+<script>
+// [주소 이름, 칸 이름, 그림, 색, 연한 색, 사이트들]
+window.CLUB = { zepKey: 'g36', cats: [
+  ['typing', '타자 연습', 'key', '#f2668f', '#ffe3ec', [
+    ['마카롱 타자연습', 'macaron', 'https://dlrka0131-cyber.github.io/macaron-typing/'] ]],
+  ['basic', '컴퓨터 기초', 'pc', '#4f7fe8', '#e2ebff', [
+    ['코딩 놀이터', 'playground', 'https://dlrka0131-cyber.github.io/coding-playground/'] ]],
+  ['block', '블록 코딩', 'block', '#25a872', '#dcf5e9', [
+    ['도토리 코딩', 'dotori', 'https://dlrka0131-cyber.github.io/block-class/'] ]],
+  ['python', '파이썬 코딩', 'turtle', '#f5862a', '#ffead6', [
+    ['파이썬 거북이', 'turtle', 'https://dlrka0131-cyber.github.io/turtle-playground/'] ]],
+  ['craft', '블록크래프트', 'cube', '#e14b45', '#ffe1df', [
+    ['블록크래프트', 'craft', 'https://dlrka0131-cyber.github.io/blockcraft/'],
+    ['조선 탐험대', 'joseon', 'https://dlrka0131-cyber.github.io/blockcraft/joseon/'],
+    ['명령어 연습장', 'craftcmd', 'https://dlrka0131-cyber.github.io/blockcraft/command/'] ]],
+  ['zep', 'ZEP', 'zep', '#7464ee', '#e9e5ff', [
+    ['학교', 'school', ['DEKZ7G', '9PgJOL', 'LBKZJ0']],
+    ['폐교', 'ruin', ['8ZKWEq', '7RbkQb', 'gGwqeE']],
+    ['마을', 'village', ['Kwej4Y', 'QaelpJ', 'DENV7z']],
+    ['캠핑장', 'camp', ['yqeWXL', '7RG0AV', 'AOzV6X']] ]],
+] };
+</script>
+<script src="club.js?v=3"></script>
+</body>
+</html>
