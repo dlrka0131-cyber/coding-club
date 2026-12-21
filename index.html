@@ -18,17 +18,17 @@
     height: max(100vh, 100vw * 9 / 16);
     left: calc((100vw - max(100vw, 100vh * 16 / 9)) / 2);
     top: calc((100vh - max(100vh, 100vw * 9 / 16)) * .7);
-    background: url('img/main.jpg?v=3') center / 100% 100% no-repeat;
+    background: url('img/main.jpg?v=4') center / 100% 100% no-repeat;
   }
-  /* 문(카드) 자리: 그림 속 카드 틀 + 아래 '입장하기' 단추까지 누를 수 있음 */
+  /* 문(카드) 자리: 그림 속 카드 흰 테두리에 딱 맞춤 (원본 2000×1125 기준 298~976 / 1025~1703, 위아래 601~1003) */
   .stage { --sw: max(100vw, 100vh * 16 / 9); }
-  .door { position: absolute; top: 54.1%; height: 37.6%; width: 33.2%; outline: none; }
-  .door.low  { left: 15.2%; }
-  .door.high { left: 51.3%; }
+  .door { position: absolute; top: 53.42%; height: 35.73%; width: 33.9%; outline: none; }
+  .door.low  { left: 14.9%; }
+  .door.high { left: 51.25%; }
   /* 마우스를 올리면 카드 테두리만 빛남 (카드 그림은 그대로) */
   .door::after {
-    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 91.2%; pointer-events: none;
-    border-radius: calc(var(--sw) * .0146); opacity: 0; transition: opacity .2s ease;
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    border-radius: calc(var(--sw) * .0145); opacity: 0; transition: opacity .2s ease;
     box-shadow:
       0 0 0 calc(var(--sw) * .003) #fff,
       0 0 calc(var(--sw) * .006) calc(var(--sw) * .004) rgba(255, 222, 110, 1),
@@ -36,15 +36,25 @@
   }
   .door:hover::after, .door:focus-visible::after { opacity: 1; animation: glow 1.4s ease-in-out .2s infinite; }
   @keyframes glow { 50% { opacity: .55; } }
+  /* 푸터: 아래 구름 위에 얹힌 흰 알약. 왼쪽 파랑 → 오른쪽 주황(그림의 두 문 색) */
   footer {
-    position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
-    display: flex; align-items: center; gap: 12px; white-space: nowrap;
-    font-size: 13px; color: #7a6248;
-    background: rgba(255, 255, 255, .6); backdrop-filter: blur(6px);
-    padding: 5px 14px; border-radius: 999px;
+    position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 10px; white-space: nowrap;
+    font-size: 13px; font-weight: 500; color: #5b6478; letter-spacing: -.01em;
+    background: rgba(255, 255, 255, .72); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 4px 14px rgba(90, 120, 160, .12);
+    padding: 7px 18px; border-radius: 999px;
   }
-  footer a { color: #b59a7c; text-decoration: none; }
-  footer a:hover { color: #7a6248; }
+  footer .club { font-weight: 700; color: #3f7fd6; }
+  footer .club b { color: #e8812f; font-weight: 700; }
+  footer .dot { width: 3px; height: 3px; border-radius: 50%; background: #c3c9d4; }
+  footer .copy { color: #8a92a3; }
+  footer a {
+    color: #8a92a3; text-decoration: none; font-size: 12px;
+    padding: 2px 10px; border-radius: 999px; border: 1px solid #dfe3ea; transition: .15s;
+  }
+  footer a:hover { color: #e8812f; border-color: #f3c08f; background: #fff7ef; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
 </head>
@@ -54,8 +64,12 @@
   <a class="door high" href="upper.html"><span class="sr">3~6학년 들어가기</span></a>
 </main>
 <footer>
-  <span>제작 : 김정이 선생님 · © 2026 lalaclass</span>
-  <a href="teacher.html">선생님</a>
+  <span class="club">신나는 코딩 <b>모험</b></span>
+  <span class="dot"></span>
+  <span>제작 : 김정이 선생님</span>
+  <span class="dot"></span>
+  <span class="copy">© 2026 lalaclass</span>
+  <a href="teacher.html">선생님 페이지</a>
 </footer>
 </body>
 </html>
