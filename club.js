@@ -22,14 +22,13 @@ document.addEventListener('click', e => {
   if (e.target.closest('a[data-ours]')) try { localStorage.setItem('clubBack', location.pathname + location.hash); } catch (err) {}
 });
 
-// 첫 화면: 칸 카드
+// 첫 화면: 칸 카드 (그림은 img/cards/, 칸 이름과 그림 이름이 다른 것만 ART에 적음)
+const ART = { block: 'mid', python: 'turtle' };
 function drawHome() {
-  document.getElementById('home').innerHTML = CATS.map(([id, name, ic, c, t, sites]) => `
-    <a class="cat${id === 'zep' && !zepOpen ? ' locked' : ''}" href="#${id}" style="--c:${c};--t:${t}">
-      <span class="ico">${svg(ic)}</span>
+  document.getElementById('home').innerHTML = CATS.map(([id, name, , c]) => `
+    <a class="cat${id === 'zep' && !zepOpen ? ' locked' : ''}" href="#${id}" style="--c:${c}">
+      <span class="art"><img src="img/cards/${ART[id] || id}.webp?v=1" alt=""></span>
       <span class="name pop">${name}</span>
-      <span class="list">${sites.map(s => s[0]).join(' · ')}</span>
-      <span class="peek">${sites.slice(0, 3).map(s => `<img src="img/sites/${s[1]}.jpg" alt="">`).join('')}</span>
       ${id === 'zep' ? `<span class="lk">${svg('lock')}잠겨 있어요</span>` : ''}
     </a>`).join('');
 }
