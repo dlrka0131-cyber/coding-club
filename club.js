@@ -16,6 +16,11 @@ const IC = {
 };
 const svg = k => `<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
 let zepOpen = false;
+const OURS = 'https://dlrka0131-cyber.github.io/';
+// 우리 사이트로 들어갈 때 지금 자리를 적어 둠 → 그 사이트의 '처음으로'(home.js)가 여기로 돌아옴
+document.addEventListener('click', e => {
+  if (e.target.closest('a[data-ours]')) try { localStorage.setItem('clubBack', location.pathname + location.hash); } catch (err) {}
+});
 
 // 첫 화면: 칸 카드
 function drawHome() {
@@ -46,7 +51,7 @@ function drawInside(id) {
     html = sites.map(([n, img, codes]) => `<div class="site">${win(img, `<span class="rooms">${codes.map((k, i) =>
       `<a href="https://zep.us/play/${k}" target="_blank">${i + 1}번 방</a>`).join('')}</span>`)}<b>${n}</b></div>`).join('');
   } else {
-    html = sites.map(([n, img, url]) => `<a class="site" href="${url}" target="_blank">${win(img)}<b>${n}</b></a>`).join('');
+    html = sites.map(([n, img, url]) => `<a class="site" href="${url}"${url.startsWith(OURS) ? ' data-ours' : ' target="_blank"'}>${win(img)}<b>${n}</b></a>`).join('');
   }
   const box = document.getElementById('sites');
   box.innerHTML = html;
