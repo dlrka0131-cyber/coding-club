@@ -10,7 +10,7 @@
   const COLORS = [
     ['/blockcraft/joseon/', '#ef7264', '#c63d31', '#8f261e'],   // 조선 탐험대: 도장 빨강
     ['/blockcraft/',        '#dca35c', '#b4742f', '#7c4a18'],   // 블록크래프트: 나무 판자
-    ['/macaron-typing/',    '#ff9cc4', '#ee639c', '#b83f74'],   // 마카롱: 분홍
+    ['/macaron-typing-V2/', '#ff9cc4', '#ee639c', '#b83f74'],   // 마카롱: 분홍
     ['/coding-playground/', '#ff8ba6', '#ef5078', '#b53155'],   // 코딩 놀이터: 제목 다홍
     ['/crayon-sketchbook/', '#ffa766', '#f4762f', '#b84e12'],   // 크레용: 주황
     ['/koko-code/',         '#7eda70', '#42b045', '#27792d'],   // 코코: 시작 단추 초록
