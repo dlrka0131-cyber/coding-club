@@ -34,7 +34,7 @@ function drawHome() {
 }
 
 // 들어간 화면: 사이트 카드
-const win = (img, extra = '') => `<span class="win"><span class="bar"><i></i><i></i><i></i></span><img src="img/sites/${img}.jpg?v=3" alt="">${extra}</span>`;
+const win = (img, extra = '') => `<span class="win"><span class="bar"><i></i><i></i><i></i></span><img src="img/sites/${img}.jpg?v=4" alt="">${extra}</span>`;
 function drawInside(id) {
   const cat = CATS.find(c => c[0] === id);
   const home = document.getElementById('home'), inside = document.getElementById('inside');
