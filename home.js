@@ -14,6 +14,7 @@
     ['/coding-playground-V2/', '#ff8ba6', '#ef5078', '#b53155'],   // 코딩 놀이터: 제목 다홍
     ['/crayon-sketchbook/', '#ffa766', '#f4762f', '#b84e12'],   // 크레용: 주황
     ['/koko-code/',         '#7eda70', '#42b045', '#27792d'],   // 코코: 시작 단추 초록
+    ['/ramen-shop/',        '#ff8a70', '#ec4a35', '#a3201a'],   // 라면가게: 시작 단추 빨강
     ['/block-class/',       '#ffb457', '#ea8a27', '#a95c0e'],   // 도토리: 도토리 주황
     ['/turtle-playground/', '#ff9a7d', '#f26649', '#b23f28'],   // 거북이: 산호색
   ];
