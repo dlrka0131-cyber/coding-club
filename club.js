@@ -15,7 +15,7 @@ const IC = {
   lock:  '<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
 };
 const svg = k => `<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
-let zepOpen = false;
+let zepOpen = false, opened = {};   // opened = 선생님 페이지 스위치 상태 {g12, g36, world …}
 const OURS = 'https://dlrka0131-cyber.github.io/';
 // 우리 사이트로 들어갈 때 지금 자리를 적어 둠 → 그 사이트의 '처음으로'(home.js)가 여기로 돌아옴
 document.addEventListener('click', e => {
@@ -50,7 +50,9 @@ function drawInside(id) {
     html = sites.map(([n, img, codes]) => `<div class="site">${win(img, `<span class="rooms">${codes.map((k, i) =>
       `<a href="https://zep.us/play/${k}" target="_blank">${i + 1}번 방</a>`).join('')}</span>`)}<b>${n}</b></div>`).join('');
   } else {
-    html = sites.map(([n, img, url]) => `<a class="site" href="${url}"${url.startsWith(OURS) ? ' data-ours' : ' target="_blank"'}>${win(img)}<b>${n}</b></a>`).join('');
+    html = sites.map(([n, img, url, lock]) => lock && !opened[lock]
+      ? `<div class="site off">${win(img, `<span class="lk">${svg('lock')}잠겨 있어요</span>`)}<b>${n}</b></div>`
+      : `<a class="site" href="${url}"${url.startsWith(OURS) ? ' data-ours' : ' target="_blank"'}>${win(img)}<b>${n}</b></a>`).join('');
   }
   const box = document.getElementById('sites');
   box.innerHTML = html;
@@ -60,6 +62,5 @@ function drawInside(id) {
 function route() { drawInside(location.hash.slice(1)); }
 addEventListener('hashchange', route);
 
-function setOpen(open) { zepOpen = open; drawHome(); route(); }
-if (ZEP_PREVIEW_OPEN) setOpen(true);
-else { setOpen(false); try { ZEP.watch(s => setOpen(!!s[window.CLUB.zepKey])); } catch (e) {} }
+function setOpen(s) { opened = s; zepOpen = ZEP_PREVIEW_OPEN || !!s[window.CLUB.zepKey]; drawHome(); route(); }
+setOpen({}); try { ZEP.watch(setOpen); } catch (e) {}

@@ -1,5 +1,5 @@
-// ZEP 열림 상태 (Firebase turtle-coding 프로젝트 → Firestore codingclub/zep 문서)
-// 문서 모양: { g12: true/false, g36: true/false, updated }
+// ZEP과 잠그는 사이트의 열림 상태 (Firebase turtle-coding 프로젝트 → Firestore codingclub/zep 문서)
+// 문서 모양: { g12: true/false, g36: true/false, world: true/false(3D 세상 만들기), updated }
 (function () {
   const cfg = {
     apiKey: 'AIzaSyAhg3BDuDCz-AfRtS87De1hv8gfZgzmCv8',

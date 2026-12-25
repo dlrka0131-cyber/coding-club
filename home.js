@@ -16,6 +16,7 @@
     ['/koko-code/',         '#7eda70', '#42b045', '#27792d'],   // 코코: 시작 단추 초록
     ['/ramen-shop/',        '#ff8a70', '#ec4a35', '#a3201a'],   // 라면가게: 시작 단추 빨강
     ['/block-class/',       '#ffb457', '#ea8a27', '#a95c0e'],   // 도토리: 도토리 주황
+    ['/world-maker/',       '#a78bfa', '#6a48d7', '#3d2596'],   // 3D 세상 만들기: 밤하늘 보라
     ['/turtle-playground/', '#ff9a7d', '#f26649', '#b23f28'],   // 거북이: 산호색
   ];
   const [, top, main, edge] = COLORS.find(c => location.pathname.startsWith(c[0])) || ['', '#72cdff', '#2f86e0', '#1f64b4'];
