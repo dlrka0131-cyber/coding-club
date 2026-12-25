@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>1~2학년 코딩교실 · 김정이 선생님</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="club.css?v=7">
+<link rel="stylesheet" href="club.css?v=8">
 </head>
 <body class="lower">
 
@@ -34,10 +34,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="zep.js?v=1"></script>
+<script src="zep.js?v=2"></script>
 <script>
 // [주소 이름, 칸 이름, 그림, 색, 연한 색, 사이트들]
-// 사이트 = [이름, 그림, 주소, 잠금 이름] — 잠금 이름을 적으면 선생님 페이지에서 열어야 들어갈 수 있음 (teacher.html에 같은 이름의 줄도 넣기)
+// 사이트 = [이름, 그림, 주소, 잠금 이름] — 잠금 이름을 적으면 선생님 페이지에서 열고 닫음 (teacher.html에 같은 이름의 줄도 넣기, 처음부터 열어 둘 것은 zep.js의 START_OPEN에)
 window.CLUB = { zepKey: 'g12', cats: [
   ['typing', '타자 연습', 'key', '#f2668f', '#ffe3ec', [
     ['마카롱 타자연습', 'macaron', 'https://dlrka0131-cyber.github.io/macaron-typing-V2/'] ]],
@@ -45,8 +45,8 @@ window.CLUB = { zepKey: 'g12', cats: [
     ['코딩 놀이터', 'playground', 'https://dlrka0131-cyber.github.io/coding-playground-V2/'],
     ['그림판', 'crayon', 'https://dlrka0131-cyber.github.io/crayon-sketchbook/'] ]],
   ['easy', '코딩 초급', 'block', '#25a872', '#dcf5e9', [
-    ['코코의 코드 탐험', 'koko', 'https://dlrka0131-cyber.github.io/koko-code/'],
-    ['로이의 라면가게', 'ramen', 'https://dlrka0131-cyber.github.io/ramen-shop/'],
+    ['코코의 코드 탐험', 'koko', 'https://dlrka0131-cyber.github.io/koko-code/', 'koko'],
+    ['로이의 라면가게', 'ramen', 'https://dlrka0131-cyber.github.io/ramen-shop/', 'ramen'],
     ['어린이 스크래치', 'scratch', 'https://codingteading.com/scratchild/index.html'],
     ['3D 세상 만들기', 'world', 'https://dlrka0131-cyber.github.io/world-maker/', 'world'] ]],
   ['mid', '코딩 중급', 'up', '#f5862a', '#ffead6', [
@@ -64,6 +64,6 @@ window.CLUB = { zepKey: 'g12', cats: [
     ['캠핑장', 'camp', ['yqeWXL', '7RG0AV', 'AOzV6X']] ]],
 ] };
 </script>
-<script src="club.js?v=9"></script>
+<script src="club.js?v=10"></script>
 </body>
 </html>

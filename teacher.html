@@ -23,7 +23,7 @@
   .err { color: #d0464a; font-weight: 700; margin-top: 10px; min-height: 1.2em; }
   .row {
     display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    padding: 22px 24px; border-radius: 20px; background: #f6f4fb; margin-bottom: 14px;
+    padding: 12px 24px; border-radius: 20px; background: #f6f4fb; margin-bottom: 10px;
   }
   .row b { font-family: 'ONE Mobile POP', sans-serif; font-weight: normal; font-size: 26px; }
   .row .st { display: block; font-size: 17px; font-weight: 700; color: #8a84a0; margin-top: 4px; }
@@ -67,6 +67,14 @@
       <div><b>3~6학년 ZEP</b><span class="st">닫혀 있어요</span></div>
       <button class="sw" aria-label="3~6학년 ZEP 열기·닫기"></button>
     </div>
+    <div class="row" data-key="koko">
+      <div><b>코코의 코드 탐험</b><span class="st">닫혀 있어요</span></div>
+      <button class="sw" aria-label="코코의 코드 탐험 열기·닫기"></button>
+    </div>
+    <div class="row" data-key="ramen">
+      <div><b>로이의 라면가게</b><span class="st">닫혀 있어요</span></div>
+      <button class="sw" aria-label="로이의 라면가게 열기·닫기"></button>
+    </div>
     <div class="row" data-key="world">
       <div><b>3D 세상 만들기</b><span class="st">닫혀 있어요</span></div>
       <button class="sw" aria-label="3D 세상 만들기 열기·닫기"></button>
@@ -80,7 +88,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="zep.js?v=1"></script>
+<script src="zep.js?v=2"></script>
 <script>
   const $ = s => document.querySelector(s);
   const auth = ZEP.auth();
@@ -95,7 +103,7 @@
 
   function draw() {
     document.querySelectorAll('.row').forEach(r => {
-      const on = !!state[r.dataset.key];
+      const on = ZEP.isOpen(state, r.dataset.key);
       r.classList.toggle('on', on);
       r.querySelector('.st').textContent = on ? '열려 있어요 — 학생들이 들어갈 수 있어요' : '닫혀 있어요';
     });
@@ -103,7 +111,7 @@
   document.querySelectorAll('.row .sw').forEach(b => b.onclick = async () => {
     const key = b.closest('.row').dataset.key;
     $('#err2').textContent = '';
-    try { await ZEP.set(key, !state[key]); }
+    try { await ZEP.set(key, !ZEP.isOpen(state, key)); }
     catch (e) { $('#err2').textContent = '바꾸지 못했어요. Firestore 규칙을 게시했는지 확인해 주세요.'; }
   });
 

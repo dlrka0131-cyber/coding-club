@@ -44,7 +44,7 @@ body.upper .crumb { --j1: #ffb377; --j2: #ee7a37; --j3: #b0521a; }
   background: #fff7d8; color: #7a5a10; font-weight: 800; font-size: 14px; padding: 6px 12px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
 .cat.locked .lk svg { width: 16px; height: 16px; }
 /* 선생님이 아직 열지 않은 사이트 카드 */
-.site.off { cursor: default; }
+.site.off, .site.wait { cursor: default; }
 .site.off .win img { filter: grayscale(.75) brightness(.72); }
 .site.off b { color: #8a8fa3; }
 .site.off .lk { position: absolute; left: 50%; top: calc(50% + 10px); translate: -50% -50%; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
